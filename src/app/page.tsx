@@ -8,22 +8,26 @@ export default function Home() {
     {
       icon: Target,
       title: "AI 바이어 매칭",
-      description: "기업 정보를 분석하여 최적의 해외 바이어를 추천합니다"
+      description: "기업 정보를 분석하여 최적의 해외 바이어를 추천합니다",
+      href: "/buyers"
     },
     {
       icon: TrendingUp,
       title: "시장 분석",
-      description: "실시간 시장 트렌드와 진출 기회를 AI가 분석해드립니다"
+      description: "실시간 시장 트렌드와 진출 기회를 AI가 분석해드립니다",
+      href: "/market"
     },
     {
       icon: MessageCircle,
       title: "문화지능 가이드",
-      description: "국가별 비즈니스 문화와 커뮤니케이션 방법을 안내합니다"
+      description: "국가별 비즈니스 문화와 커뮤니케이션 방법을 안내합니다",
+      href: "/culture"
     },
     {
       icon: FileText,
       title: "무역협정 체커",
-      description: "RCEP, CPTPP 등 관세 혜택을 자동으로 계산해드립니다"
+      description: "RCEP, CPTPP 등 관세 혜택을 자동으로 계산해드립니다",
+      href: "/demo"
     }
   ]
 
@@ -114,19 +118,21 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <EnhancedCard key={index} variant="elevated" hover className="text-center group">
-                <EnhancedCardContent className="p-8">
-                  <div className="p-4 bg-gradient-to-r from-korean-blue to-blue-700 rounded-xl w-fit mx-auto mb-6 group-hover:scale-110 transition-transform duration-200">
-                    <feature.icon className="h-8 w-8 text-white" />
-                  </div>
-                  <EnhancedCardTitle size="lg" className="mb-4">
-                    {feature.title}
-                  </EnhancedCardTitle>
-                  <EnhancedCardDescription className="text-base leading-relaxed">
-                    {feature.description}
-                  </EnhancedCardDescription>
-                </EnhancedCardContent>
-              </EnhancedCard>
+              <Link key={index} href={feature.href}>
+                <EnhancedCard variant="elevated" hover className="text-center group cursor-pointer h-full">
+                  <EnhancedCardContent className="p-8">
+                    <div className="p-4 bg-gradient-to-r from-korean-blue to-blue-700 rounded-xl w-fit mx-auto mb-6 group-hover:scale-110 transition-transform duration-200">
+                      <feature.icon className="h-8 w-8 text-white" />
+                    </div>
+                    <EnhancedCardTitle size="lg" className="mb-4 group-hover:text-korean-blue transition-colors">
+                      {feature.title}
+                    </EnhancedCardTitle>
+                    <EnhancedCardDescription className="text-base leading-relaxed">
+                      {feature.description}
+                    </EnhancedCardDescription>
+                  </EnhancedCardContent>
+                </EnhancedCard>
+              </Link>
             ))}
           </div>
         </div>
