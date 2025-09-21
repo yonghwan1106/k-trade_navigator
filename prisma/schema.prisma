@@ -1,0 +1,115 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  companyName String?
+  industry    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company Company?
+  matches Match[]
+
+  @@map("users")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  name        String
+  country     String
+  size        String?
+  products    String?
+  targetMarkets String?
+  monthlyVolume String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matches Match[]
+
+  @@map("companies")
+}
+
+model Buyer {
+  id          String   @id @default(cuid())
+  name        String
+  country     String
+  city        String?
+  industry    String
+  size        String?
+  revenue     String?
+  contactInfo String?
+  website     String?
+  description String?
+  preferences String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  matches Match[]
+
+  @@map("buyers")
+}
+
+model Match {
+  id        String    @id @default(cuid())
+  companyId String
+  buyerId   String
+  score     Int
+  status    String    @default("pending") // pending, interested, contacted, closed
+  reasons   String?
+  notes     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  buyer   Buyer   @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, buyerId])
+  @@map("matches")
+}
+
+model MarketData {
+  id           String   @id @default(cuid())
+  country      String
+  industry     String
+  growthRate   Float?
+  marketSize   String?
+  trends       String?
+  opportunities String?
+  challenges   String?
+  tariffInfo   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([country, industry])
+  @@map("market_data")
+}
+
+model CulturalGuide {
+  id                String   @id @default(cuid())
+  country           String   @unique
+  businessCulture   String?
+  communicationStyle String?
+  meetingEtiquette  String?
+  negotiationTips   String?
+  commonPhrases     String?
+  holidays          String?
+  timeZone          String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("cultural_guides")
+}
