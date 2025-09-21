@@ -262,14 +262,14 @@ export default function MarketPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {tradeAlerts.map((alert, index) => {
-              const getAlertIcon = (type) => {
+              const getAlertIcon = (type: string) => {
                 switch(type) {
                   case '기회': return <CheckCircle className="h-5 w-5 text-green-600" />;
                   case '주의': return <AlertCircle className="h-5 w-5 text-yellow-600" />;
                   default: return <Info className="h-5 w-5 text-blue-600" />;
                 }
               };
-              const getAlertColor = (type) => {
+              const getAlertColor = (type: string) => {
                 switch(type) {
                   case '기회': return 'border-green-200 bg-green-50';
                   case '주의': return 'border-yellow-200 bg-yellow-50';
