@@ -114,7 +114,7 @@ export default function DemoPage() {
               <div className="space-y-4">
                 <div className="bg-gray-50 p-3 rounded">
                   <p className="text-sm text-gray-600 mb-1">데모 시나리오:</p>
-                  <p className="font-medium">"{demo.sampleInput}"</p>
+                  <p className="font-medium">&ldquo;{demo.sampleInput}&rdquo;</p>
                 </div>
                 <Button
                   onClick={() => runDemo(demo.id)}
